@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1>Painel principal</h1>
+        <p>Usuário logado: <strong><%= usuario.nome %></strong></p>
+
+        <div class="d-flex flex-wrap gap-3">
+            <a class="btn-solid theme-accent" href="/tutores">Tutores</a>
+            <a class="btn-solid theme-accent" href="/pets">Pets</a>
+            <a class="btn-solid theme-accent" href="/agendamentos">Agendamentos</a>
+            <a class="btn-solid theme-danger" href="/login">Sair</a>
+        </div>
+    </main>
+
+<%- include('partials/footer') %>

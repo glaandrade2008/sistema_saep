@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1>Novo agendamento</h1>
+        <%- include('../partials/erros') %>
+
+        <form action="/agendamentos/cadastrar" method="post">
+            <div class="form-group mb-3">
+                <label for="pet"> Pet (tutor): </label>
+                <select name="pet" id="pet" class="form-control" required>
+                    <option value="">Selecione...</option>
+                    <% listaPets.forEach((p) => { %>
+                        <option value="<%= p.id_pet %>" <%= String(p.id_pet) === pet ? 'selected' : '' %>>
+                            <%= p.nome %> (<%= p.tutor_nome %>)
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="data"> Data: </label>
+                <input type="date" name="data" id="data" class="form-control" min="<%= dataMinima %>" value="<%= data %>" required>
+            </div>
+
+            <button type="submit" class="btn-solid theme-success">Agendar</button>
+            <a class="btn-subtle theme-danger" href="/agendamentos">Cancelar</a>
+        </form>
+    </main>
+
+<%- include('../partials/footer') %>
