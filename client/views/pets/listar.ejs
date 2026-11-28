@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center">Pets</h1>
+
+        <a class="btn-solid theme-accent" href="/pets/cadastrar">+ Novo pet</a>
+
+        <div class="table-responsive">
+            <table class="table mt-3 table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Espécie</th>
+                        <th scope="col">Idade</th>
+                        <th scope="col">Tutor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% listaPets.forEach((p) => { %>
+                        <tr>
+                            <td><%= p.id_pet %></td>
+                            <td><%= p.nome %></td>
+                            <td><%= p.idade %></td>
+                            <td><%= p.tutor_nome %></td>
+                        </tr>
+                    <% }) %>
+                    <% if (!listaPets.length) { %>
+                        <tr><td colspan="5">Nenhum pet cadastrado.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<%- include('../partials/footer') %>

@@ -1,6 +1,5 @@
 const agendamentoModels = require("../models/agendamentoModels.js")
 const petModels = require("../models/petModels.js")
-const { texto, erroData, hoje } = require("../utils/funcoes.js")
 
 const duplicado = "Este pet já tem um agendamento nesta data."
 

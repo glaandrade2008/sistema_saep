@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1>Novo pet</h1>
+        <%- include('../partials/erros') %>
+
+        <form action="/pets/cadastrar" method="post">
+            <div class="form-group mb-3">
+                <label for="nome"> Nome do pet: </label>
+                <input type="text" name="nome" id="nome" class="form-control" maxlength="100" value="<%= pet.nome %>" required>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="especie"> Espécie: </label>
+                <input type="text" name="especie" id="especie" class="form-control" maxlength="100" value="<%= pet.especie %>" required>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="idade"> Idade (anos): </label>
+                <input type="number" name="idade" id="idade" class="form-control" min="0" max="100" value="<%= pet.idade %>" required>
+            </div>
+
+            <!-- O PET PRECISA SER ASSOCIADO A UM TUTOR -->
+            <div class="form-group mb-3">
+                <label for="tutor"> Tutor: </label>
+                <select name="tutor" id="tutor" class="form-control" required>
+                    <option value="">Selecione...</option>
+                    <% listaTutores.forEach((t) => { %>
+                        <option value="<%= t.id_tutor %>" <%= String(t.id_tutor) === pet.tutor ? 'selected' : '' %>>
+                            <%= t.nome %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-solid theme-success">Cadastrar</button>
+            <a class="btn-subtle theme-danger" href="/pets">Cancelar</a>
+        </form>
+    </main>
+
+<%- include('../partials/footer') %>

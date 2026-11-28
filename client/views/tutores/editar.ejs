@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1>Editar tutor</h1>
+        <%- include('../partials/erros') %>
+
+        <form action="/tutores/editar/<%= id %>" method="post">
+            <%- include('formulario') %>
+            <button type="submit" class="btn-solid theme-success">Salvar</button>
+            <a class="btn-subtle theme-danger" href="/tutores">Cancelar</a>
+        </form>
+    </main>
+
+<%- include('../partials/footer') %>
