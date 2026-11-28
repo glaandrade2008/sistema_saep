@@ -15,9 +15,6 @@ const port = process.env.PORT || 5000
 app.set("view engine", "ejs")
 app.set("views", path.join(__dirname, "../client/views"))
 
-// FUNÇÕES DE FORMATAÇÃO DISPONÍVEIS NAS PÁGINAS
-const { mascararCpf, formatarTelefone, formatarData } = require("./utils/funcoes.js")
-Object.assign(app.locals, { mascararCpf, formatarTelefone, formatarData })
 
 // MIDDLEWARES PARA LER OS DADOS ENVIADOS
 app.use(express.json())
@@ -26,7 +23,7 @@ app.use(express.urlencoded({ extended: true }))
 // CONFIGURAÇÃO DO EXPRESS-SESSION
 const session = require("express-session")
 app.use(session({
-    secret: process.env.SESSION_SECRET,
+    secret: 'cr7',
     resave: false,
     saveUninitialized: false,
     cookie: { httpOnly: true, sameSite: "lax" }

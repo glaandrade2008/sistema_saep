@@ -1,6 +1,6 @@
 const petModels = require("../models/petModels.js")
 const tutorModels = require("../models/tutorModels.js")
-const { texto } = require("../utils/funcoes.js")
+
 
 module.exports = {
     listar: async (req, res) => {
@@ -43,7 +43,7 @@ module.exports = {
             if (!pet.especie || pet.especie.length > 100) {
                 erros.push("Informe a espécie (até 100 caracteres).")
             }
-            if (!/^\d+$/.test(pet.idade) || Number(pet.idade) > 100) {
+            if (!pet.idade || test(pet.idade) || Number(pet.idade) > 100) {
                 erros.push("A idade deve ser um número inteiro de 0 a 100.")
             }
             // TODO PET PRECISA SER ASSOCIADO A UM TUTOR EXISTENTE
